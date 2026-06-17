@@ -1,6 +1,6 @@
 import unittest
 
-from calculator import add, subtract
+from calculator import add, subtract, power
 
 
 class TestAdd(unittest.TestCase):
@@ -29,6 +29,39 @@ class TestSubtract(unittest.TestCase):
         # when subtracted
         # then a negative difference is returned
         self.assertEqual(subtract(1, 4), -3)
+
+
+class TestPower(unittest.TestCase):
+    def test_positive_exponent(self):
+        # given a positive integer exponent
+        # when power is called
+        # then the base is raised to that exponent
+        self.assertEqual(power(2, 3), 8)
+
+    def test_zero_exponent(self):
+        # given an exponent of zero
+        # when power is called
+        # then the result is one
+        self.assertEqual(power(5, 0), 1)
+
+    def test_negative_exponent(self):
+        # given a negative integer exponent
+        # when power is called
+        # then the reciprocal is returned
+        self.assertEqual(power(2, -2), 0.25)
+
+    def test_zero_base_with_positive_exponent(self):
+        # given a zero base and positive exponent
+        # when power is called
+        # then zero is returned
+        self.assertEqual(power(0, 5), 0)
+
+    def test_zero_base_with_negative_exponent_raises(self):
+        # given a zero base and negative exponent
+        # when power is called
+        # then a ZeroDivisionError is raised
+        with self.assertRaises(ZeroDivisionError):
+            power(0, -1)
 
 
 if __name__ == "__main__":
